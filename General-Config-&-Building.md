@@ -1,5 +1,3 @@
-## Getting Started
-
 You'll need `nodejs` and `npm` to work with the frontend solution
 and it's recommended you have `typescript` as well.
 
