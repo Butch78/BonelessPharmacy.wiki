@@ -93,3 +93,41 @@ public class SalesItemTests
     }
 ...
 ```
+
+## How To Test Entity Framework Without Messing With Database?
+
+Whilst we could mock the entire DB connection or have a seperate testing database
+Entity Framework **always** works with transactions, nothing is written to the DB until
+the `SaveChanges` function is called on the context. This means that we can test the state
+between the database being written to and we will have all the functionality of EF without
+the issue of accidentally working with production data.
+
+```csharp
+[TestMethod]
+public void AssertSalesItemHasMeasurement()
+{
+    using (var db = new Db())
+    {
+        SalesItem testItem = ModelFactory.SalesItem;
+        Measurement testMeasurement = ModelFactory.Measurement;
+        // Set the foreign key
+        testItem.MeasurementId = testMeasurement.Id;
+
+        db.Measurements.Add(testMeasurement);
+        db.SalesItems.Add(testItem);
+        
+        // Get the transaction state
+        var salesItems = (db.ChangeTracker.Context as Db).SalesItems.Local.ToList();
+        // Will result in true
+        Assert.AreEqual(testMeasurement, salesItems.First().Measurement);
+    }
+    
+}
+```
+
+As you can see, we have provided the foreign key to `testItem` and so upon adding it to the Db the Virutal
+`Measurement` property is set to be whatever `testMeasurement` is. If we called `db.SalesItems.First()` we
+would not have access to it as the database has not been saved. Instead, we will type case the context
+of `db.ChangeTracker` as a Db class and then grab the `Local` copy of `SalesItems` (casting it to a list for
+ease of access). Whilst that line is a little confusing, it's the most standard way of getting the state in
+between the add and the save.
