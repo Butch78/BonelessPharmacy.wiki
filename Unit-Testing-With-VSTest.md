@@ -61,35 +61,35 @@ Github page](https://github.com/bchavez/Bogus/) (I think it's pretty solid).
 
 ```csharp
 [TestClass]
-    public class SalesItemTests
+public class SalesItemTests
+{
+    private Faker _gen;
+
+    /// <summary>
+    /// The SetUp code for each test
+    /// </summary>
+    /// <remarks>
+    /// Creating a new Faker instance every test is a good way to assure the data
+    /// being generated is unique every time (despite it possibly not making a great)
+    /// difference
+    /// </remarks>
+    [TestInitialize]
+    public void SetUp()
     {
-        private Faker _gen;
+        _gen = new Faker();
+    }
 
-        /// <summary>
-        /// The SetUp code for each test
-        /// </summary>
-        /// <remarks>
-        /// Creating a new Faker instance every test is a good way to assure the data
-        /// being generated is unique every time (despite it possibly not making a great)
-        /// difference
-        /// </remarks>
-        [TestInitialize]
-        public void SetUp()
-        {
-            _gen = new Faker();
-        }
-
-        /// <summary>
-        /// Ensure that a SaleItem has a Name property
-        /// </summary>
-        [TestMethod]
-        public void AssertSalesItemHasName()
-        {
-            SalesItem testItem = new SalesItem(); 
-            // Generating fake data is as easy as calling functions on a subclass
-            string productName = _gen.Commerce.ProductName();
-            testItem.Name = productName;
-            Assert.AreEqual(productName, testItem.Name);
-        }
+    /// <summary>
+    /// Ensure that a SaleItem has a Name property
+    /// </summary>
+    [TestMethod]
+    public void AssertSalesItemHasName()
+    {
+        SalesItem testItem = new SalesItem(); 
+        // Generating fake data is as easy as calling functions on a subclass
+        string productName = _gen.Commerce.ProductName();
+        testItem.Name = productName;
+        Assert.AreEqual(productName, testItem.Name);
+    }
 ...
 ```
