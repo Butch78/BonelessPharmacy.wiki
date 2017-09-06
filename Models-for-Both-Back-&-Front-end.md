@@ -37,3 +37,64 @@ public class Measurement
     public string Description { get; set; }
 }
 ```
+
+As you can see, stripping back documentation and
+attributes, this is nothing more than a C# class
+with properties. Each of the properties in the class
+can be thought of as a column in the database, the output 
+of an Entity Framework migration of this class resulting
+in the following database table structure (in MYSQL);
+
+
+Column Name | Data Type | Constraints
+---------|----------|-----------
+Id | INTEGER | PRIMARY KEY
+Suffix | VARCHAR | REQUIRED
+Description | VARCHAR |
+
+The constraints applied to these fields are applied
+by the attributes (eg `[Required]` and `[Key]`), there
+are a range of [these and they are well documented.](http://www.learnentityframeworkcore.com/configuration/data-annotation-attributes)
+
+## The Frontend
+
+Whilst JavaScript as a language has an incredibly loose type system, TypeScript is built off a typed foundation.
+
+It is recommended that for every model we define in the 
+backend of the solution, we define it in the front end 
+too.
+
+The best way to nicely do this with TypeScript is through
+an `interface`. Interfaces in TypeScript are similar to
+in C#, however we can use JavaScript's loose typing to our advantage and apply TypeScript interfaces to any 
+object.
+
+The `Measurement` model for example, would look like so:
+
+```ts
+interface Measurement
+{
+    /**
+     * The primary key of the Measurement
+     */
+    id: number;
+
+    /**
+     * The suffix that will be appended to the sales item
+     * when this measurement is applied
+     */
+    suffix: string;
+
+    /**
+     * A description of the Measurement
+     */
+    description: string;    
+}
+```
+
+If we wanted to cast an object as a `Measurement`, we 
+funnily enough use the `as` keyword:
+
+```ts
+let measureMent = data as Measurement;
+```
