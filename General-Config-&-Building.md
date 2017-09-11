@@ -30,6 +30,7 @@ For the backend, install [.NET Core and the SDK](https://www.microsoft.com/net/c
 
 1. Run `dotnet restore` in the root directory of the backend solution
 2. Once restored, run `dotnet ef database update` to update the current state of the Entity Framework solution to the newest build
+    - Note if you want to start fresh or there has been major changes to the database schema just run the `freshdb.ps1` script.
 3. To run the solution in the built in dev server, just use `dotnet run`
     - Note that you can use `dotnet watch run` to have the code recompile on change rather than having to run the server again
 
