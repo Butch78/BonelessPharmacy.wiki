@@ -23,7 +23,7 @@ For the backend, install [.NET Core and the SDK](https://www.microsoft.com/net/c
 ## Building & Running the Solution (Frontend)
 
 1. Run `npm install` in the root directory of the  frontend solution 
-2. If you are using VSCode pressing *Ctrl + Shift + B* to run TypeScript's watcher compiler. If you are using the command line run : `tsc --watch`
+2. If you are using VSCode pressing *Ctrl + Shift + B* to run TypeScript's watcher compiler. If you are using the command line run : `tsc`
 3. Once this command has been run you should see a file called `bundle.js` in the `js` folder of your application. Running a server in the root directory will now show the home page if you go to `http://localhost/app`
 
 ## Building & Running the Solution (Backend)
